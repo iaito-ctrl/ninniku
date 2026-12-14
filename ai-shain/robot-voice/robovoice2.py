@@ -83,6 +83,8 @@ P.setdefault('lf0', 1.0)
 P.setdefault('oq', 0.48)    # のどが開いている割合（大きいと柔らかい声）
 P.setdefault('shimmer', 0.0)  # 1回ごとの強さのゆらぎ
 P.setdefault('eq', 0.5)     # お手本に合わせた音色補正の強さ（0〜1）
+_BJ = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'best.json')
+if _os.path.exists(_BJ): P.update(_json.load(open(_BJ)))   # 自動成長で見つけた値
 _EJ = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'eq.json')
 EQ = _json.load(open(_EJ)) if _os.path.exists(_EJ) else None    # 1: 高さも学んだもの / 0: 高さは手で決めたルール  # 学んだ高さの動きの大きさ
 
