@@ -1,0 +1,50 @@
+{
+ "library_corven": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Ancientlibraryalex.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/64/Ancientlibraryalex.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "lic": "Public domain",
+  "date": "19th centurydate QS:P571,+1850-00-00T00:00:00Z/7",
+  "artist": " O. Von Corven",
+  "page": "https://commons.wikimedia.org/wiki/File:Ancientlibraryalex.jpg"
+ },
+ "ptolemy1482": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Claudius_Ptolemy-_The_World.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Claudius_Ptolemy-_The_World.jpg/1920px-Claudius_Ptolemy-_The_World.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "lic": "Public domain",
+  "date": "1482date QS:P571,+1482-00-00T00:00:00Z/9",
+  "artist": " Lord Nicolas the German (Donnus Nicholas Germanus), cartographerJohann the Blockcutter of",
+  "page": "https://commons.wikimedia.org/wiki/File:Claudius_Ptolemy-_The_World.jpg"
+ },
+ "eratosthenes": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Eratosthenes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Eratosthenes.jpg/1920px-Eratosthenes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "lic": "Public domain",
+  "date": "",
+  "artist": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Eratosthenes.jpg"
+ },
+ "flammarion": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Flammarion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Flammarion.jpg/1920px-Flammarion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "lic": "Public domain",
+  "date": "1888",
+  "artist": "AnonymousUnknown author",
+  "page": "https://commons.wikimedia.org/wiki/File:Flammarion.jpg"
+ },
+ "pharos_thiersch": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Lighthouse_-_Thiersch.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/22/Lighthouse_-_Thiersch.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "lic": "Public domain",
+  "date": "1909",
+  "artist": "Prof. Hermann Thiersch (1874–1939)",
+  "page": "https://commons.wikimedia.org/wiki/File:Lighthouse_-_Thiersch.png"
+ },
+ "ptolemy1450": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/PtolemyWorldMap.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/23/PtolemyWorldMap.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "lic": "Public domain",
+  "date": ".mw-parser-output .smallcaps{font-variant:small-caps}ad 1450–1475",
+  "artist": "Credited to Francesco di Antonio del Chierico",
+  "page": "https://commons.wikimedia.org/wiki/File:PtolemyWorldMap.jpg"
+ }
+}
