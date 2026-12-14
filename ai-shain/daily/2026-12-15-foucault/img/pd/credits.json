@@ -1,0 +1,51 @@
+{
+ "foucault": {
+  "file": "File:Foucault.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Foucault.jpg",
+  "license": "Public domain",
+  "artist": "Muzelle - E. Pérot",
+  "date": "1878"
+ },
+ "pend1895": {
+  "file": "File:Foucault Pendulum.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Foucault_Pendulum.jpg",
+  "license": "Public domain",
+  "artist": "T. O'Conor Sloane",
+  "date": "1895"
+ },
+ "pantheon1795": {
+  "file": "File:Panthéon 1795.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Panth%C3%A9on_1795.jpg",
+  "license": "Public domain",
+  "artist": "Jean Baptiste Hilaire",
+  "date": "1795"
+ },
+ "poitevin": {
+  "file": "File:Alphonse-Louis Poitevin, The Pantheon, 1842.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Alphonse-Louis_Poitevin,_The_Pantheon,_1842.jpg",
+  "license": "Public domain",
+  "artist": "Alphonse Poitevin",
+  "date": "1842date QS:P571,+1842-00-00T00:00:00Z/9"
+ },
+ "coupe": {
+  "file": "File:Coupe-Panthéon-Coupoles-Paris-France-1881.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Coupe-Panth%C3%A9on-Coupoles-Paris-France-1881.jpg",
+  "license": "Public domain",
+  "artist": "Pierre Chabat (1827-1892), d'après Jean-Baptiste Rondelet",
+  "date": "1881"
+ },
+ "gyro": {
+  "file": "File:Foucault's gyroscope, Astronomie populaire.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Foucault%27s_gyroscope,_Astronomie_populaire.jpg",
+  "license": "Public domain",
+  "artist": "Camille Flammarion",
+  "date": "1894"
+ },
+ "tokyo": {
+  "file": "File:Foucault pendulum in the National Museum of Nature and Science, Tokyo - DSC07152.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Foucault_pendulum_in_the_National_Museum_of_Nature_and_Science,_Tokyo_-_DSC07152.JPG",
+  "license": "CC0",
+  "artist": "Daderot",
+  "date": "2013-09-04 22:21:14"
+ }
+}

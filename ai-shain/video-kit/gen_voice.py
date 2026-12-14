@@ -1,6 +1,7 @@
 """区切りごとに声を作り、時刻表（timing.json）を作る。声：Kokoro混ぜ声F"""
-import sys, json, numpy as np, soundfile as sf
-sys.path.insert(0, '/tmp/claude-0/s/200411506288/scratchpad/kk'); import kk
+import sys, os, json, numpy as np, soundfile as sf
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import kk
+os.makedirs('voice', exist_ok=True)
 MIX = {'jm_kumo': .65, 'am_michael': .2, 'bm_george': .15}; SPEED = 1.25
 st = sum(w * kk.k.get_voice_style(n) for n, w in MIX.items())
 d = json.load(open('story.json')); t = 0.6; out = []
