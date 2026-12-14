@@ -79,7 +79,12 @@ _PJ = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'prosody.json'
 PRO = _json.load(open(_PJ)) if _os.path.exists(_PJ) else None
 P.setdefault('learn', 0.0)   # 1: お手本から学んだ長さ・高さを使う / 0: 手で決めたルール
 P.setdefault('pscale', 1.0)
-P.setdefault('lf0', 1.0)    # 1: 高さも学んだもの / 0: 高さは手で決めたルール  # 学んだ高さの動きの大きさ
+P.setdefault('lf0', 1.0)
+P.setdefault('oq', 0.48)    # のどが開いている割合（大きいと柔らかい声）
+P.setdefault('shimmer', 0.0)  # 1回ごとの強さのゆらぎ
+P.setdefault('eq', 0.5)     # お手本に合わせた音色補正の強さ（0〜1）
+_EJ = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'eq.json')
+EQ = _json.load(open(_EJ)) if _os.path.exists(_EJ) else None    # 1: 高さも学んだもの / 0: 高さは手で決めたルール  # 学んだ高さの動きの大きさ
 
 def mora_class(ph):
     if ph in ('pau', 'sil', 'cl', 'N'): return ph
@@ -234,8 +239,12 @@ def synth(segs, pitch=1.0, robot=False, metal=0.0):
         F0 *= 1 + P['jitter'] * np.interp(np.arange(N), np.arange(len(r)) * 200, r)
     # 声のもと（ローゼンバーグ波形、4倍で作って戻す）
     OS = 4; ph = np.cumsum(np.repeat(F0, OS) / (SR * OS)) % 1.0
-    Tp, Tn = .42, .14
+    Tp = P['oq'] * .75; Tn = P['oq'] * .25
     gl = np.where(ph < Tp, .5 * (1 - np.cos(np.pi * ph / Tp)), np.where(ph < Tp + Tn, np.cos(np.pi * (ph - Tp) / (2 * Tn)), 0.0))
+    if P['shimmer'] > 0:
+        cyc = np.floor(np.cumsum(np.repeat(F0, OS) / (SR * OS))).astype(int)
+        amp = 1 + P['shimmer'] * np.random.default_rng(5).standard_normal(cyc.max() + 1)
+        gl = gl * amp[cyc]
     flow = resample_poly(gl, 1, OS)[:N]
     glott = resample_poly(np.diff(gl, prepend=0) * 6 * OS, 1, OS)[:N]
     rng = np.random.default_rng(7); noise = rng.standard_normal(N) * .5
@@ -250,6 +259,11 @@ def synth(segs, pitch=1.0, robot=False, metal=0.0):
         dly = int(SR * 0.0045); out = lfilter([1] + [0] * (dly - 1) + [metal], [1], out)
     out = lfilter([1, -0.7], [1], out)
     b, a = butter(4, 7000 / (SR / 2)); out = lfilter(b, a, out)
+    if EQ is not None and P['eq'] > 0:
+        from scipy.signal import firwin2
+        f = np.array(EQ['f']); db = np.array(EQ['db']) * P['eq']
+        db = np.where(f > 7000, np.minimum(db, 0), db)   # 7kHzより上は持ち上げない
+        h = firwin2(513, f / (SR / 2), 10 ** (db / 20)); out = np.convolve(out, h, mode='same')
     out /= (np.max(np.abs(out)) + 1e-9) / 0.89
     return out
 
