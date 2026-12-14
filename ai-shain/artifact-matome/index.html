@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>解説動画づくりのまとめ</title>
+<meta name="claude:search" content="TikTok向けの「Q.〇〇？」形式の縦長解説動画づくりの経過報告。できた動画をページ内で再生でき、AI音声の聞きくらべ、作り方の流れ、見た目の課題と、決めてほしいことをまとめている。濃い青緑の地に白い文字の報告ページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a1d);--ink:light-dark(#10232a,#e9f1f2);--sub:light-dark(#4a5f66,#9fb3b8);--deep:#0e3b43;--deep2:#0a2c32;--acc:#ff7a59;--line:light-dark(#dbe4e6,#21393e);--card:light-dark(#f2f7f7,#122a2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 14px;font-weight:900}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin:0 0 18px;font-weight:900}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:44em}
+.hero{background:var(--deep);color:#fff}
+.hero p{color:#cfe4e7}
+.lead{font-size:18px;color:#fff}
+.lead b{color:var(--acc)}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0 0}
+.nav a{flex:none;color:#fff;text-decoration:none;border:1px solid #2f6a73;border-radius:999px;padding:8px 14px;font-size:14px}
+.nav a:focus-visible{outline:3px solid var(--acc)}
+.vids{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 0 6px}
+.vid{flex:0 0 min(250px,62vw);scroll-snap-align:start}
+.vid video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;display:block}
+.vid h3{margin-top:10px;color:#fff}
+.vid small{display:block;color:#a9c8cc;font-size:13px;line-height:1.5}
+.tag{display:inline-block;font-size:13px;border-radius:6px;padding:1px 8px;margin-bottom:4px;background:#1d5a63;color:#fff}
+.tag.ng{background:var(--acc);color:#2b0f06}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.box{background:var(--card);border-radius:14px;padding:18px 20px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;counter-reset:s}
+.steps div{border-top:4px solid var(--deep);padding-top:10px}
+:root[data-theme=dark] .steps div{border-color:#3b8a95}
+.bars{display:grid;gap:10px;margin:8px 0 6px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;border-radius:4px;background:#2c7c87}
+.bar.me i{background:var(--acc)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--sub)}
+figure{margin:0}
+figure img{max-width:100%;border-radius:12px;display:block}
+figcaption{font-size:14px;color:var(--sub);margin-top:6px}
+audio{width:100%;margin:6px 0 10px}
+ul{margin:0 0 12px;padding-inline-start:1.3em}
+li{margin-bottom:4px}
+.dec{background:var(--deep2);color:#fff}
+.dec .box{background:#13434b;color:#fff}
+.dec .note{color:#b9d3d6}
+.dec h3{color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+th{font-weight:700}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--sub)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero band">
+<div class="in">
+<h1>解説動画づくり、ここまでのまとめ</h1>
+<p class="lead">4本のうち3本が完成。いちばんの課題は<b>見た目</b>で、2本目から地味になり「見ようと思わない」状態です。決めてほしいことは2つあります。</p>
+<p>TikTok向けに、「Q.〇〇？」と問いを出して1分半ほどで答える縦長の動画を作っています。題材は「昔の人が工夫して何かを測った・確かめた話」。作業はクラウドのAI（Claude）が担当し、2時間ごとに自動で1本ずつ作る設定です。</p>
+<nav class="nav" aria-label="ページ内の項目">
+<a href="#videos">動画</a><a href="#voice">声</a><a href="#how">作り方</a><a href="#issues">問題</a><a href="#decide">決めてほしいこと</a>
+</nav>
+<div class="vids" id="videos" aria-label="できた動画"></div>
+<p class="note" style="color:#a9c8cc">横にスクロールできます。ページ用に画質を落としています。</p>
+</div>
+</header>
+
+<section class="band">
+<div class="in">
+<h2>できた動画は3本、4本目は作りかけ</h2>
+<table class="stack">
+<thead><tr><th>題</th><th>長さ</th><th>使った絵</th><th>状態</th></tr></thead>
+<tbody id="vtable"></tbody>
+</table>
+<p class="note">数字や年号はWikipediaで確かめ、表にして残しています。絵や写真は自由に使えるもの（パブリックドメインなど）だけを、出典つきで使っています。</p>
+</div>
+</section>
+
+<section class="band" id="voice" style="background:var(--card)">
+<div class="in grid">
+<div>
+<h2>声はKokoroを混ぜたAI音声。聞き取りやすさは99%</h2>
+<p>はじめは無料の読み上げソフト「VOICEVOX」、次に自作のロボット声を試しました。いまは無料のAI音声「Kokoro」の3つの声を混ぜたオリジナルの声です。</p>
+<p>AIに聞き取らせて「正しく聞き取れた割合」を測りました（地球の動画のセリフ12行）。</p>
+<div class="bars" id="bars"></div>
+<p class="note">棒の左はしは60%です。短い言葉は聞き間違えられることがあります（「フーコー」→「風港」など）。発音のデータは合っています。</p>
+</div>
+<div class="box">
+<h3>聞きくらべ（どれにするか未定）</h3>
+<audio controls preload="none" src="koe.mp3"></audio>
+<ul>
+<li>ピッ1回：① いまの声</li>
+<li>ピッ2回：② 同じ声で読み方を直したもの（言葉を足す・数字の前後に間）</li>
+<li>ピッ3回：③ ②の読み方で、声の混ぜ方を変えたもの</li>
+</ul>
+<p class="note">②③では「火で」が正しく聞き取られるようになりました。音のきれいさの点数は3つともほぼ同じです。</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="how">
+<div class="in">
+<h2>作り方は4段階で、道具は使い回せる</h2>
+<div class="steps" id="steps"></div>
+<p class="note" style="margin-top:14px">この手順と道具は1つのフォルダ（video-kit）にまとめてあり、次の動画からそのまま使えます。</p>
+</div>
+</section>
+
+<section class="band" id="issues" style="background:var(--card)">
+<div class="in">
+<h2>いちばんの問題は、2本目から見た目が地味になったこと</h2>
+<div class="grid">
+<figure>
+<img src="cmp.jpg" alt="上の段は1本目でカラーの場面の絵、下の段は最新の動画で無地の背景に図" loading="lazy">
+<figcaption>上の段：1本目（画面いっぱいのカラーの絵）。下の段：最新（無地の背景に図、白黒の昔の絵）。</figcaption>
+</figure>
+<div>
+<h3>なぜ地味になったか</h3>
+<p>1本目の絵はCanvaのAIで作っていました。その画像作りが回数の上限に達し、2本目からは白黒の昔の絵とプログラムで描いた図だけで作っています。いま試しても、まだ作れませんでした。</p>
+<h3>ほかの問題</h3>
+<ul>
+<li><b>TikTokの画面で文字が隠れる</b>：左上の問いの札、下の出典、右はしのラベルが、ボタンや説明文と重なります（右の画像の赤い部分）。</li>
+<li><b>Wikipediaの制限</b>：問い合わせが多いと一時的に断られます。4本目はこれで止まっています。</li>
+<li><b>図の文字が小さめ</b>：スマホでは読みにくいところがあります。</li>
+</ul>
+<figure style="margin-top:14px">
+<img src="safe.jpg" alt="最新の動画の画面に、TikTokの文字やボタンで隠れやすい場所を赤く重ねたもの" loading="lazy">
+<figcaption>赤い部分＝TikTokの文字やボタンで隠れやすい場所（目安）。</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band dec" id="decide">
+<div class="in">
+<h2>決めてほしいことは2つ</h2>
+<div class="grid">
+<div class="box">
+<h3>1. 見た目の直し方</h3>
+<ul>
+<li><b>A（おすすめ）</b>：場面の絵をChatGPTかGeminiで作ってもらう。指示文は1本あたり8枚分を私が書きます。1本目にいちばん近づきます。</li>
+<li><b>B</b>：AIの絵なしで、カラーの昔の絵画を画面いっぱいに使い、図を絵の上に重ねる。</li>
+<li><b>C</b>：Codexの意見を聞いてから決める。質問文と比較画像は用意済みで、PCのCodexに貼って答えを教えてもらう形です。</li>
+</ul>
+</div>
+<div class="box">
+<h3>2. 声</h3>
+<p>上の聞きくらべの①②③から1つ選んでください。次の動画からその声と読み方で作ります。</p>
+<p class="note">どちらも決まるまでは、TikTokで隠れる位置の直しなど、決めなくてもできることを先に進めます。</p>
+</div>
+</div>
+<p class="note" style="margin-top:18px">作ったものはすべて、GitHubの作業用ブランチ claude/practical-hypatia-trex0f に保存しています。</p>
+</div>
+</section>
+
+<script>
+{
+const V=[
+ {f:'v1-chikyu',t:'地球の大きさ',s:'1本目・VOICEVOXの声・カラーのAIの絵',ok:true},
+ {f:'v1b-chikyu-v3',t:'地球の大きさ（作り直し）',s:'Kokoroの声・昔の絵も追加',ok:true},
+ {f:'v2-hikari',t:'光の速さ',s:'2本目・昔の絵とNASAの写真と図',ok:false},
+ {f:'v3-foucault',t:'フーコーの振り子',s:'3本目・昔の絵と博物館の写真と図',ok:false}
+];
+document.getElementById('videos').innerHTML=V.map(v=>`<div class="vid"><video controls preload="none" playsinline poster="${v.f}.jpg" src="${v.f}.mp4"></video><h3>${v.t}</h3><span class="tag ${v.ok?'':'ng'}">${v.ok?'見やすい':'地味'}</span><small>${v.s}</small></div>`).join('');
+const T=[
+ ['地球の大きさ（エラトステネス）','約67〜75秒','カラーのAIの絵、昔の絵','完成（何度か作り直し）'],
+ ['光の速さ（レーマー）','約86秒','白黒の昔の絵、NASAの写真、図','完成'],
+ ['フーコーの振り子','約82秒','白黒の昔の絵、博物館の写真、図','完成'],
+ ['空気の重さ（トリチェリ）','—','—','作りかけ（台本の案と図の下書きまで）']
+];
+document.getElementById('vtable').innerHTML=T.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+const B=[['混ぜ声（いま）',99.0,1],['Kokoroそのまま',99.0,0],['VOICEVOX',95.8,0],['自作ロボット声',82,0]];
+document.getElementById('bars').innerHTML=B.map(b=>`<div class="bar ${b[2]?'me':''}"><span>${b[0]}</span><span><i style="width:${(b[1]-60)/40*100}%"></i></span><span>${b[1]}%</span></div>`).join('');
+const S=[['台本','1区切り＝字幕1つ。数字は確かめて表に残す'],['声','区切りごとにAIの声を作り、時刻表を作る'],['画面','プログラムで1コマずつ描く（字幕・図・絵の動き）'],['仕上げ','声・BGM・効果音を混ぜて動画にする']];
+document.getElementById('steps').innerHTML=S.map((s,i)=>`<div><h3>${i+1}. ${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
