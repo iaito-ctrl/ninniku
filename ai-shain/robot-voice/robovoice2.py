@@ -77,8 +77,9 @@ def mix(a, b, k): return tuple(x + (y - x) * k for x, y in zip(a, b))
 import json as _json, os as _os
 _PJ = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'prosody.json')
 PRO = _json.load(open(_PJ)) if _os.path.exists(_PJ) else None
-P.setdefault('learn', 1.0)   # 1: お手本から学んだ長さ・高さを使う / 0: 手で決めたルール
-P.setdefault('pscale', 1.0)  # 学んだ高さの動きの大きさ
+P.setdefault('learn', 0.0)   # 1: お手本から学んだ長さ・高さを使う / 0: 手で決めたルール
+P.setdefault('pscale', 1.0)
+P.setdefault('lf0', 1.0)    # 1: 高さも学んだもの / 0: 高さは手で決めたルール  # 学んだ高さの動きの大きさ
 
 def mora_class(ph):
     if ph in ('pau', 'sil', 'cl', 'N'): return ph
@@ -104,7 +105,7 @@ def plan(phs, speed=1.0):
         r = d.get(k + ('|fin' if last else ''), d.get(k, 1.0))
         return M * r
     def st_of(x, gp, gl, last=False):
-        if learned:
+        if learned and P['lf0'] > 0:
             w = PRO['f0']
             return P['pscale'] * (w['high'] * x['high'] + w['pos'] * gp / max(gl - 1, 1) + w['phrase_head'] * (x['apos'] == 1)
                                   + w['last'] * last + w['rise2'] * (x['high'] and x['apos'] == 2))
