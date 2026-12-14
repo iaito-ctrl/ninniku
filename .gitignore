@@ -4,3 +4,7 @@ ai-shain/daily/*/build/*.wav
 ai-shain/daily/*/build/render.log
 ai-shain/daily/*/build/contact*.jpg
 __pycache__/
+ai-shain/daily/*/build2/frames/
+ai-shain/daily/*/build2/prev/
+ai-shain/daily/*/build2/mix.wav
+ai-shain/daily/*/build2/render.log
