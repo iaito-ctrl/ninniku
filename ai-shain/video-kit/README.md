@@ -11,7 +11,7 @@
 
 ## 1回でやる手順
 
-1. **台本**（story.json）
+1. **台本**（story.json）— 見本は `story.example.json`。使う絵は `assets`（images / layers / arts / cutouts）、最後の画面は `title`（kicker, l1, l2, disc, credit）、BGMの切りかえは `bgm_split` に書く
    - 1行目は「え？」となる一言（例：2200年以上前。影の長さから、地球の大きさを計算した人がいる。）
    - 読点ごとに区切る（beat）。1区切り＝字幕1つ。目安は2〜3秒
    - `say`＝読む文（数字はかなで書く）、`cap`＝字幕（数字は算用数字、`|`で改行）、`q`＝左上の問い（最初から出す）、`note`＝下の小さな出典・補足
@@ -19,9 +19,12 @@
    - 事実確認を draft.md に表で残す
 2. **絵**（目標：1カット3秒前後、画面の種類20以上）
    - 昔の絵（Wikimedia Commons のパブリックドメイン）を先に探す → `pd_info.py "File名"` で権利を確認、upload.wikimedia.org から取得（thumb.wikimedia.org は使えないので upload に置きかえる）。混んでいたら時間をおく
+     - 記事の絵の一覧は en.wikipedia.org の `generator=images` が早い（Commons検索はよく混む）
+     - UA には連絡先URLを入れる（例 `ClaudeCode-explainer-video/0.1 (https://claude.com/claude-code; ...)`）。ないと429。サイズは1920か960、`?utm`は消す
    - AIの絵：Canva（回数に上限あり）か、ChatGPT/Gemini 用のプロンプトを書いてあなたに作ってもらう（e-prompts.md の書き方）
    - 説明の図はプログラムで描く（anim.html の DIAG に足す）。線が伸びる・ラベルが出る動きを付ける
-   - 人物などは rembg で切り抜き、背景は OpenCV で埋めて、前後で違う速さで動かす（img/cut/）
+   - 人物などは rembg で切り抜き、背景は OpenCV で埋めて、前後で違う速さで動かす（img/cut/）。人の肖像画は `u2net_human_seg` の方がきれいに切れる
+   - 昔の絵の見せ方：`arts` の `mode:'cover'`（額）か `mode:'cutout'`（暗い背景＋切り抜きを寄せる）
    - Unsplash はアカウントのメール確認が必要。Canvaの背景消しは有料
 3. **声**：`gen_voice.py`（Kokoro混ぜ声F、1.25倍）。区切りごとに作るので字幕と声がそろう → timing.json
 4. **下見**：`node render.js preview` → prev/ を並べて見る。字幕のはみ出し、重なり、出典の文字のはみ出しを直す

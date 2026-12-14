@@ -1,0 +1,66 @@
+{
+ "romer": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/R%C3%B8mer%2C_Ole_%28ur_Ber%C3%B8mte_danske_maend%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "lic": "Public domain",
+  "date": "circa 1700date QS:P571,+1700-00-00T00:00:00Z/",
+  "artist": "Jacob Coning",
+  "page": "https://commons.wikimedia.org/wiki/File:R%C3%B8mer,_Ole_(ur_Ber%C3%B8mte_danske_maend).jpg",
+  "title": "File:Rømer, Ole (ur Berømte danske maend).jpg"
+ },
+ "romer_work": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Ole_R%C3%B8mer_at_work.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "lic": "Public domain",
+  "date": "1735",
+  "artist": "Unknown authorUnknown author",
+  "page": "https://commons.wikimedia.org/wiki/File:Ole_R%C3%B8mer_at_work.jpg",
+  "title": "File:Ole Rømer at work.jpg"
+ },
+ "huygens": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Caspar_Netscher_-_Christiaan_Huygens%2C_the_astronomer%2C_1671.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "lic": "Public domain",
+  "date": "1671date QS:P571,+1671-00-00T00:00:00Z/9",
+  "artist": "Caspar Netscher",
+  "page": "https://commons.wikimedia.org/wiki/File:Caspar_Netscher_-_Christiaan_Huygens,_the_astronomer,_1671.jpg",
+  "title": "File:Caspar Netscher - Christiaan Huygens, the astronomer, 1671.jpg"
+ },
+ "aerial_telescope": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Huygens_Aerial_telescope%2C_1684.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "lic": "Public domain",
+  "date": "1684",
+  "artist": "Christiaan Huygens",
+  "page": "https://commons.wikimedia.org/wiki/File:Huygens_Aerial_telescope,_1684.jpg",
+  "title": "File:Huygens Aerial telescope, 1684.jpg"
+ },
+ "medicean": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Medicean_Stars.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "lic": "Public domain",
+  "date": "",
+  "artist": "History of Science Collections, University of",
+  "page": "https://commons.wikimedia.org/wiki/File:Medicean_Stars.png",
+  "title": "File:Medicean Stars.png"
+ },
+ "paris_obs": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Paris_Observatory_XVIII_century.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "lic": "Public domain",
+  "date": "1902",
+  "artist": "not specified, probably C. Wolf (1827–1918)",
+  "page": "https://commons.wikimedia.org/wiki/File:Paris_Observatory_XVIII_century.png",
+  "title": "File:Paris Observatory XVIII century.png"
+ },
+ "io": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Io_highest_resolution_true_color.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "lic": "Public domain",
+  "date": "1999-07-03",
+  "artist": "NASA / JPL / University of Arizona",
+  "page": "https://commons.wikimedia.org/wiki/File:Io_highest_resolution_true_color.jpg",
+  "title": "File:Io highest resolution true color.jpg"
+ },
+ "jupiter": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter_OPAL_2024.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "lic": "Public domain",
+  "date": "1410-11-30",
+  "artist": "NASA/STSCI (S.T.A.R.S)",
+  "page": "https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png",
+  "title": "File:Jupiter OPAL 2024.png"
+ }
+}

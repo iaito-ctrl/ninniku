@@ -31,7 +31,7 @@ put(sfx, T - TM['title'], chime(987.8, 2.5), .09)
 # BGM：ゆっくり揺れる和音（前半Am、まとめからF）
 t = np.arange(N) / SR
 def padchord(fr): return sum(a * np.sin(2 * np.pi * f * t) * (.6 + .4 * np.sin(2 * np.pi * (.07 + k * .03) * t)) for k, (f, a) in enumerate(fr))
-split = TM['beats'][29]['start']
+split = TM['beats'][ST.get('bgm_split', int(len(TM['beats']) * .85))]['start']
 A = padchord([(110, .05), (164.81, .04), (220, .035), (261.63, .025), (493.88, .012)])
 B = padchord([(87.31, .05), (130.81, .04), (174.61, .035), (220, .03), (392, .012)])
 w = np.clip((t - split + 1.5) / 3, 0, 1); bgm = A * (1 - w) + B * w

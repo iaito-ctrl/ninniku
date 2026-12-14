@@ -7,7 +7,7 @@ const c=document.getElementById('c'),x=c.getContext('2d');
 const W=1080,H=1920;
 const SERIF='"Noto Serif CJK JP",serif', SANS='"Noto Sans CJK JP",sans-serif';
 const IMG={},FG={},BG={};
-const NAMES=['ido','tou','library','map','globe1','globe2'],LAYERS=['ido','tou','library'],ARTS=['eratosthenes','flammarion','library_corven','pharos_thiersch','ptolemy1482'],ART={};
+let NAMES=[],LAYERS=[],ARTS=[],CUTS=[];const ART={},CUT={};
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const eo=t=>1-Math.pow(1-t,3);
@@ -29,7 +29,7 @@ function text(s,X,Y,size,{font=SERIF,weight='700',fill='#fff',align='center',sha
 function paperRect(X,Y,w,h,{dark=false}={}){x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=30;x.shadowOffsetY=10;
   const g=x.createLinearGradient(X,Y,X,Y+h);if(dark){g.addColorStop(0,'#1c2a4a');g.addColorStop(1,'#0f1a33');}else{g.addColorStop(0,'#f6ecd2');g.addColorStop(1,'#e6d3a8');}
   x.fillStyle=g;x.fillRect(X,Y,w,h);x.shadowColor='transparent';x.strokeStyle=dark?'#c9a75a':'#9a7a3f';x.lineWidth=3;x.strokeRect(X+10,Y+10,w-20,h-20);x.restore();}
-function parchment(p){drawWith(IMG.globe2,{s:1.0+.04*p,cx:540,cy:960});x.fillStyle='rgba(240,225,190,.7)';x.fillRect(0,0,W,H);}
+function parchment(p){if(IMG.globe2){drawWith(IMG.globe2,{s:1.0+.04*p,cx:540,cy:960});x.fillStyle='rgba(240,225,190,.7)';x.fillRect(0,0,W,H);}else{const g=x.createRadialGradient(W/2,H/2,100,W/2,H/2,H*.7);g.addColorStop(0,'#f3e7c9');g.addColorStop(1,'#d9c294');x.fillStyle=g;x.fillRect(0,0,W,H);}}
 
 // ---------- shot drawing ----------
 let KB={s:1,cx:540,cy:960};
@@ -47,6 +47,10 @@ function drawShot(sh,p,lt,bi,blt){
 // 昔の絵：背景にぼかした絵、手前に額のような紙に入れた絵
 function drawArt(sh,p){const im=ART[sh.art];const e=ease(p);
   x.save();x.filter='blur(28px) brightness(.45) sepia(.6)';const cs=Math.max(W/im.width,H/im.height)*1.15;x.drawImage(im,(W-im.width*cs)/2,(H-im.height*cs)/2,im.width*cs,im.height*cs);x.restore();
+  if(sh.mode==='cutout'&&CUT[sh.art]){const k=kbAt(sh.kb,p);const cs2=Math.max(W/im.width,H/im.height);
+    x.save();x.globalAlpha*=.55;x.filter='sepia(.5) brightness(.6)';x.drawImage(im,(W-im.width*cs2)/2,(H-im.height*cs2)/2,im.width*cs2,im.height*cs2);x.restore();
+    const cu=CUT[sh.art];x.save();x.translate(W/2,H/2);x.scale(k.s,k.s);x.translate(-k.cx,-k.cy);x.filter='sepia(.3) contrast(1.05) drop-shadow(0 0 30px rgba(255,220,150,.5))';
+    x.drawImage(cu,(W-cu.width*cs2)/2,(H-cu.height*cs2)/2,cu.width*cs2,cu.height*cs2);x.restore();return;}
   if(sh.mode==='cover'){const k=sh.kb?kbAt(sh.kb,p):{s:1,cx:540,cy:960};const cs2=Math.max(W/im.width,H/im.height);x.save();x.translate(W/2,H/2);x.scale(k.s,k.s);x.translate(-k.cx,-k.cy);
     x.filter='sepia(.25) contrast(1.05)';x.drawImage(im,(W-im.width*cs2)/2,(H-im.height*cs2)/2,im.width*cs2,im.height*cs2);x.restore();return;}
   const maxW=sh.w||940,maxH=sh.h||1180;const sc=Math.min(maxW/im.width,maxH/im.height)*(1+.06*e);const w=im.width*sc,h=im.height*sc,X=(W-w)/2,Y=(sh.y||1000)-h/2;
@@ -130,6 +134,75 @@ const DIAG={
  fifty(p,lt){circleDiagram(lt,'fifty');},
 };
 
+// ---------- 光の速さ用の図 ----------
+let SSTARS=[];{let r=7;const R=()=>{r=(r*16807)%2147483647;return r/2147483647;};for(let i=0;i<260;i++)SSTARS.push([R()*W,R()*H,R()*1.8+.3,R()*6]);}
+function space(lt){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#03060f');g.addColorStop(1,'#0b1430');x.fillStyle=g;x.fillRect(0,0,W,H);
+  SSTARS.forEach(s=>{x.fillStyle=`rgba(255,250,235,${.35+.35*Math.sin(lt*1.5+s[3])})`;x.beginPath();x.arc(s[0],s[1],s[2],0,7);x.fill();});}
+function glowDot(X,Y,r,col,a=1){x.save();x.globalAlpha*=a;const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,col);g.addColorStop(.35,col.replace(/[\d.]+\)$/,'.5)'));g.addColorStop(1,col.replace(/[\d.]+\)$/,'0)'));x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.restore();}
+function disc(img,X,Y,r,shadeA=.0){x.save();x.beginPath();x.arc(X,Y,r,0,7);x.clip();if(img){const cs=2*r/Math.min(img.width,img.height)*1.08;x.drawImage(img,X-img.width*cs/2,Y-img.height*cs/2,img.width*cs,img.height*cs);}
+  else{const g=x.createRadialGradient(X-r*.3,Y-r*.3,r*.1,X,Y,r);g.addColorStop(0,'#d9b98a');g.addColorStop(1,'#8a6a45');x.fillStyle=g;x.fillRect(X-r,Y-r,2*r,2*r);}
+  if(shadeA){const s=x.createLinearGradient(X-r,0,X+r,0);s.addColorStop(0,`rgba(0,0,10,${shadeA})`);s.addColorStop(.55,'rgba(0,0,10,0)');x.fillStyle=s;x.fillRect(X-r,Y-r,2*r,2*r);}x.restore();}
+function earthDot(X,Y,r){const g=x.createRadialGradient(X-r*.3,Y-r*.3,r*.1,X,Y,r);g.addColorStop(0,'#7fc4ff');g.addColorStop(1,'#1d4f9a');x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();}
+function lbl(s,X,Y,sz=40,col='#e8e2cf'){text(s,X,Y,sz,{fill:col,shadow:true,weight:'700'});}
+function pulse(ax,ay,bx,by,u,col='rgba(255,240,170,1)'){const px=lerp(ax,bx,u),py=lerp(ay,by,u);x.save();x.strokeStyle='rgba(255,230,140,.85)';x.lineWidth=6;x.beginPath();x.moveTo(ax,ay);x.lineTo(px,py);x.stroke();x.restore();glowDot(px,py,34,col);}
+// 地球の通り道（中心に太陽）
+const SUN={x:540,y:1250},ORB=250,JUP={x:540,y:470};
+function solar(lt,earthAng,{showJ=true}={}){space(lt);x.save();x.strokeStyle='rgba(160,190,255,.45)';x.lineWidth=3;x.setLineDash([10,10]);x.beginPath();x.arc(SUN.x,SUN.y,ORB,0,7);x.stroke();x.restore();
+  glowDot(SUN.x,SUN.y,110,'rgba(255,210,110,1)');lbl('太陽',SUN.x,SUN.y+130,36);
+  if(showJ){disc(ART.jupiter,JUP.x,JUP.y,95);lbl('木星',JUP.x+190,JUP.y,40);}
+  const E={x:SUN.x+Math.cos(earthAng)*ORB,y:SUN.y+Math.sin(earthAng)*ORB};earthDot(E.x,E.y,24);return E;}
+Object.assign(DIAG,{
+ lightbeam(p,lt){space(lt);const u=(lt*1.4)%1.4;x.save();x.globalCompositeOperation='screen';
+   for(let k=0;k<14;k++){const yy=300+k*110,ph=(lt*900+k*170)%1600-300;const g=x.createLinearGradient(ph-420,0,ph,0);g.addColorStop(0,'rgba(255,230,160,0)');g.addColorStop(1,'rgba(255,240,190,.9)');
+     x.strokeStyle=g;x.lineWidth=k%3?2:5;x.beginPath();x.moveTo(ph-420,yy);x.lineTo(ph,yy);x.stroke();}x.restore();
+   glowDot(W/2,1100,260,'rgba(255,235,170,.9)',.6+.2*Math.sin(lt*3));},
+ instant(p,lt){parchment(p);const L={x:220,y:1150},R={x:860,y:1150};
+   glowDot(L.x,L.y,90,'rgba(255,200,90,1)');lbl('光',L.x,L.y+140,44,'#5b3a0a');
+   x.save();x.fillStyle='#2b1d0b';x.beginPath();x.ellipse(R.x,R.y,70,40,0,0,7);x.fill();x.fillStyle='#f3e7c9';x.beginPath();x.arc(R.x,R.y,24,0,7);x.fill();x.restore();lbl('目',R.x,R.y+140,44,'#5b3a0a');
+   const u=eo(cl((lt-.3)/.15));x.save();x.strokeStyle='rgba(214,150,20,.9)';x.lineWidth=10;x.beginPath();x.moveTo(L.x+90,L.y);x.lineTo(lerp(L.x+90,R.x-80,u),R.y);x.stroke();x.restore();
+   text('0秒？',W/2,930,110,{fill:'#b8231d',shadow:false,alpha:eo(cl((lt-.6)/.4))});},
+ ioorbit(p,lt){space(lt);const C={x:540,y:1150};x.save();x.strokeStyle='rgba(200,210,255,.5)';x.lineWidth=3;x.beginPath();x.ellipse(C.x,C.y,400,120,0,0,7);x.stroke();x.restore();
+   const a=lt*2.4;const io={x:C.x+Math.cos(a)*400,y:C.y+Math.sin(a)*120};const behind=Math.sin(a)<0;
+   if(behind){glowDot(io.x,io.y,22,'rgba(255,230,150,1)');}disc(ART.jupiter,C.x,C.y,210);if(!behind)glowDot(io.x,io.y,24,'rgba(255,230,150,1)');
+   lbl('イオ',io.x,io.y-60,40);lbl('木星',C.x,C.y+290,40);},
+ eclipse(p,lt,bi,blt){space(lt);const J={x:640,y:1150},r=190;glowDot(-60,1150,380,'rgba(255,210,110,1)');lbl('太陽の光 →',230,900,38);
+   x.save();x.fillStyle='rgba(0,0,0,.75)';x.beginPath();x.moveTo(J.x,J.y-r);x.lineTo(W+40,J.y-r*.8);x.lineTo(W+40,J.y+r*.8);x.lineTo(J.x,J.y+r);x.fill();x.restore();
+   disc(ART.jupiter,J.x,J.y,r,.75);lbl('影',940,J.y+260,40);
+   const u=cl((bi===0?blt*.25:.45+blt*.25));const io={x:J.x+40+u*420,y:J.y-260+u*260};const inS=io.x>J.x+60&&Math.abs(io.y-J.y)<r*.9;
+   const vis=inS?1-eo(cl((io.x-(J.x+60))/80)):1;glowDot(io.x,io.y,26,'rgba(255,230,150,1)',.15+.85*vis);lbl('イオ',io.x,io.y-60,38);
+   if(bi===1)text('見えない',io.x,io.y+80,48,{fill:'#ffb4a0',alpha:eo(cl((blt-.4)/.3))});},
+ clock(p,lt){parchment(p);text('予想の時刻',W/2,700,56,{fill:'#5b3a0a',shadow:false});
+   const rows=['1676年 8月 7日　9時44分','1676年 8月14日 11時45分','1676年11月 9日　？'];rows.forEach((r,i)=>{const a=eo(cl((lt-.2-i*.35)/.3));text(r,W/2,860+i*120,50,{fill:'#2b1d0b',shadow:false,alpha:a});});
+   x.save();x.strokeStyle='#9a7a3f';x.lineWidth=3;x.strokeRect(120,620,840,520);x.restore();
+   const cx=540,cy=1420,R=150;x.save();x.strokeStyle='#5b3a0a';x.lineWidth=8;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();for(let k=0;k<12;k++){const a=k*Math.PI/6;x.beginPath();x.moveTo(cx+Math.cos(a)*(R-20),cy+Math.sin(a)*(R-20));x.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);x.stroke();}
+   const ha=lt*1.2;x.lineWidth=10;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.sin(ha)*R*.8,cy-Math.cos(ha)*R*.8);x.stroke();x.restore();
+   text('観測の記録は、レーマーの手書きのメモに残っている',W/2,1660,30,{font:SANS,weight:'500',fill:'#5b3a0a',shadow:false,alpha:eo(cl((lt-1)/.4))});},
+ farnear(p,lt,bi,blt){const far=bi<2;const ang=far?Math.PI/2:-Math.PI/2;const E=solar(lt,ang);
+   const u=eo(cl(blt/.9));x.save();x.setLineDash([16,12]);x.strokeStyle=far?'rgba(255,150,120,.9)':'rgba(150,230,170,.9)';x.lineWidth=6;x.beginPath();x.moveTo(JUP.x,JUP.y+95);x.lineTo(lerp(JUP.x,E.x,u),lerp(JUP.y+95,E.y-24,u));x.stroke();x.restore();
+   lbl('地球',E.x+90,E.y,40);
+   if(far){x.save();x.strokeStyle='rgba(255,120,90,.95)';x.lineWidth=14;x.beginPath();x.moveTo(SUN.x+30,SUN.y-ORB);x.lineTo(SUN.x+30,SUN.y+ORB);x.stroke();x.restore();
+     text('この分、遠い',SUN.x+210,SUN.y-40,40,{fill:'#ffb4a0',alpha:eo(cl((blt-.3)/.3))});
+     if(bi===1)text('＋何分も遅れる',W/2,1680,60,{fill:'#ffd0a0',alpha:eo(cl((blt-.2)/.3))});}
+   else text('早く見える',W/2,1680,60,{fill:'#c8f0c8',alpha:eo(cl((blt-.2)/.3))});},
+ lightpath(p,lt){const E=solar(lt,Math.PI/2);lbl('地球',E.x+90,E.y,40);const u=(lt*.45)%1;pulse(JUP.x,JUP.y+95,E.x,E.y-24,u);text('光にも、進む時間がかかる',W/2,1680,52,{fill:'#ffe9b0',alpha:eo(cl((lt-.4)/.4))});},
+ cross(p,lt,bi,blt){crossDiag(lt,bi,blt,22,'約22分（レーマー）');},
+ cross2(p,lt,bi,blt){crossDiag(lt,1,blt,17,'約17分（いまの値）');},
+ speed(p,lt,bi,blt){space(lt);const bars=[{v:23,l:'22分から計算',c:'#e0a040'},{v:30,l:'いまの値',c:'#ffe9b0'}];
+   bars.forEach((b,i)=>{if(i>bi)return;const a=eo(cl(((i===bi?blt:9)-.1)/.8));const Y=950+i*320,X0=110,w=b.v/30*860*a;
+     x.save();x.fillStyle=b.c;x.globalAlpha=.9;x.fillRect(X0,Y,w,130);x.restore();text(b.l,X0,Y-55,44,{align:'left',fill:'#e8e2cf'});text(`秒速 約${b.v}万km`,X0+w-20,Y+65,52,{align:'right',fill:'#1a1208',shadow:false});});},
+ earth7(p,lt){space(lt);const C={x:540,y:1150},R=260;earthDot(C.x,C.y,R-40);
+   const u=cl(lt/2.4);const ang=-Math.PI/2+u*7.5*2*Math.PI;x.save();x.strokeStyle='rgba(255,230,140,.7)';x.lineWidth=5;x.beginPath();x.arc(C.x,C.y,R,-Math.PI/2,ang);x.stroke();x.restore();
+   glowDot(C.x+Math.cos(ang)*R,C.y+Math.sin(ang)*R,34,'rgba(255,240,170,1)');text((u*7.5).toFixed(1)+' 周',C.x,C.y+R+120,72,{fill:'#ffe9b0'});text((u*1).toFixed(2)+' 秒',C.x,C.y+R+210,44,{fill:'#c8c2b0'});},
+ nightsky(p,lt){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#02040c');g.addColorStop(.75,'#0d1b3d');g.addColorStop(1,'#2a2440');x.fillStyle=g;x.fillRect(0,0,W,H);
+   SSTARS.forEach(s=>{if(s[1]<1500){x.fillStyle=`rgba(255,250,235,${.3+.35*Math.sin(lt*1.5+s[3])})`;x.beginPath();x.arc(s[0],s[1],s[2],0,7);x.fill();}});
+   glowDot(700,760,70,'rgba(255,235,190,1)',.8+.2*Math.sin(lt*2));lbl('木星',700,870,42);
+   x.save();x.fillStyle='#05060a';x.beginPath();x.moveTo(0,1560);for(let X=0;X<=W;X+=60)x.lineTo(X,1520-60*Math.sin(X/170)-30*Math.sin(X/53));x.lineTo(W,H);x.lineTo(0,H);x.fill();x.restore();},
+});
+function crossDiag(lt,bi,blt,mins,label){const L={x:SUN.x-ORB,y:SUN.y},R={x:SUN.x+ORB,y:SUN.y};solar(lt,Math.PI,{showJ:false});earthDot(R.x,R.y,24);
+  x.save();x.strokeStyle='rgba(255,230,140,.35)';x.lineWidth=4;x.beginPath();x.moveTo(L.x,L.y);x.lineTo(R.x,R.y);x.stroke();x.restore();
+  lbl('端',L.x,L.y+70,36);lbl('端',R.x,R.y+70,36);
+  if(bi>=1){const u=cl(blt/2.2);pulse(L.x,L.y-4,R.x,R.y-4,u);text(Math.round(u*mins)+' 分',W/2,1680,96,{fill:'#ffe9b0'});text(label,W/2,1790,36,{fill:'#c8c2b0'});}}
+
 // ---------- captions ----------
 function capLines(b){return b.cap.split('|');}
 function fitSize(L,sz,maxW=W-90){x.font=`700 ${sz}px ${SERIF}`;const w=Math.max(...L.map(l=>x.measureText(l).width));return w>maxW?Math.floor(sz*maxW/w):sz;}
@@ -163,12 +236,12 @@ function qtag(q,al){if(!q||al<=0)return;x.save();x.globalAlpha=al;const ex=96,ey
 let STARS=[];for(let i=0;i<160;i++)STARS.push([Math.random()*W,Math.random()*H,Math.random()*2.2+.4,Math.random()*6]);
 function titleCard(lt){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#050b1e');g.addColorStop(1,'#16244a');x.fillStyle=g;x.fillRect(0,0,W,H);
   STARS.forEach(s=>{x.fillStyle=`rgba(255,250,230,${.4+.4*Math.sin(lt*2+s[3])})`;x.beginPath();x.arc(s[0],s[1],s[2],0,7);x.fill();});
-  const r=430,cx=540,cy=1280+(1-eo(cl(lt/1.2)))*60;x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();x.drawImage(IMG.globe2,cx-540*(r/520),cy-1162*(r/520),W*(r/520),H*(r/520));
+  const r=430,cx=540,cy=1280+(1-eo(cl(lt/1.2)))*60;x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();const TI=ST.title||{};const dimg=ART[TI.disc]||IMG.globe2;if(dimg){const cs=2*r/Math.min(dimg.width,dimg.height)*1.05;x.drawImage(dimg,cx-dimg.width*cs/2,cy-dimg.height*cs/2,dimg.width*cs,dimg.height*cs);}
   const sh=x.createLinearGradient(cx-r,0,cx+r,0);sh.addColorStop(0,'rgba(0,0,20,.65)');sh.addColorStop(.6,'rgba(0,0,20,0)');x.fillStyle=sh;x.fillRect(cx-r,cy-r,2*r,2*r);x.restore();
   x.save();x.strokeStyle='rgba(255,215,120,.9)';x.lineWidth=4;x.shadowColor='rgba(255,210,120,.9)';x.shadowBlur=30;x.beginPath();x.arc(cx,cy,r+26,0,7);x.stroke();x.restore();
-  const a=eo(cl((lt-.2)/.6));text('―― 影の長さで、地球を測った ――',W/2,430,40,{fill:'#e8cf8e',alpha:a});
-  text('地球の大きさは、',W/2,560,96,{fill:'#fff6df',alpha:a});text('どうやって測った？',W/2,690,96,{fill:'#fff6df',alpha:a});
-  text('絵：AI生成（Canva）　声：Kokoro（Apache 2.0）をもとにしたAI音声',W/2,1860,24,{font:SANS,weight:'400',fill:'#c8c2b0',alpha:a*.8,shadow:false});}
+  const a=eo(cl((lt-.2)/.6));const TI2=ST.title||{};text(TI2.kicker||'',W/2,430,40,{fill:'#e8cf8e',alpha:a});
+  text(TI2.l1||'',W/2,560,96,{fill:'#fff6df',alpha:a});text(TI2.l2||'',W/2,690,96,{fill:'#fff6df',alpha:a});
+  text(TI2.credit||'',W/2,1860,24,{font:SANS,weight:'400',fill:'#c8c2b0',alpha:a*.8,shadow:false});}
 
 // ---------- timeline ----------
 function beatAt(t){const B=TM.beats;for(let i=B.length-1;i>=0;i--)if(t>=B[i].start)return i;return 0;}
@@ -179,7 +252,9 @@ window.setup=async(story,timing)=>{ST=story;TM=timing;
   ST.beats.forEach((b,i)=>{const last=SH[SH.length-1];if(last&&last.id===b.shot)last.b1=i;else SH.push({id:b.shot,b0:i,b1:i});});
   SH.forEach(s=>{s.start=TM.beats[s.b0].start;const e=TM.beats[s.b1];s.dur=e.start+e.dur-s.start;});
   const load=(src)=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.src=src;});
+  const A=ST.assets||{};NAMES=A.images||[];LAYERS=A.layers||[];ARTS=A.arts||[];CUTS=A.cutouts||[];
   for(const n of NAMES)IMG[n]=await load(`../img/${n}.jpg`);
+  for(const n of CUTS)CUT[n]=await load(`../img/cut/${n}.png`);
   for(const n of ARTS)ART[n]=await load(`../img/pd/${n}.jpg`);
   for(const n of LAYERS){FG[n]=await load(`../img/cut/${n}.png`);BG[n]=await load(`../img/cut/${n}_bg.jpg`);}
   return SH.length;};

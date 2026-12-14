@@ -1,0 +1,456 @@
+{
+ "assets": {
+  "images": [],
+  "layers": [],
+  "arts": [
+   "jupiter",
+   "io",
+   "aerial_telescope",
+   "romer",
+   "paris_obs",
+   "medicean",
+   "romer_work",
+   "huygens"
+  ],
+  "cutouts": [
+   "romer"
+  ]
+ },
+ "title": {
+  "kicker": "―― 木星の月の「遅刻」から ――",
+  "l1": "光の速さは、",
+  "l2": "どうやって測った？",
+  "disc": "jupiter",
+  "credit": "写真：NASA　絵：パブリックドメイン　声：Kokoro（Apache 2.0）をもとにしたAI音声"
+ },
+ "bgm_split": 29,
+ "shots": {
+  "hook_jup": {
+   "art": "jupiter",
+   "mode": "cover",
+   "kb": [
+    {
+     "s": 1.6,
+     "cx": 540,
+     "cy": 960
+    },
+    {
+     "s": 1.3,
+     "cx": 540,
+     "cy": 960
+    }
+   ]
+  },
+  "io_photo": {
+   "art": "io",
+   "mode": "cover",
+   "kb": [
+    {
+     "s": 1.0,
+     "cx": 540,
+     "cy": 960
+    },
+    {
+     "s": 1.12,
+     "cx": 520,
+     "cy": 940
+    }
+   ]
+  },
+  "lightbeam": {
+   "diagram": "lightbeam"
+  },
+  "art_tele": {
+   "art": "aerial_telescope",
+   "y": 1080,
+   "rot": -1.2
+  },
+  "instant": {
+   "diagram": "instant"
+  },
+  "art_romer": {
+   "art": "romer",
+   "y": 1020,
+   "h": 1150,
+   "rot": 1
+  },
+  "art_paris": {
+   "art": "paris_obs",
+   "y": 1100,
+   "rot": -1
+  },
+  "art_medicean": {
+   "art": "medicean",
+   "y": 1080,
+   "h": 1200,
+   "rot": 1
+  },
+  "ioorbit": {
+   "diagram": "ioorbit"
+  },
+  "eclipse": {
+   "diagram": "eclipse"
+  },
+  "clock": {
+   "diagram": "clock"
+  },
+  "art_romer_work": {
+   "art": "romer_work",
+   "y": 1060,
+   "h": 1180,
+   "rot": -1
+  },
+  "farnear": {
+   "diagram": "farnear"
+  },
+  "romer_cut": {
+   "art": "romer",
+   "mode": "cutout",
+   "kb": [
+    {
+     "s": 1.0,
+     "cx": 540,
+     "cy": 960
+    },
+    {
+     "s": 1.2,
+     "cx": 540,
+     "cy": 800
+    }
+   ]
+  },
+  "io_zoom": {
+   "art": "io",
+   "mode": "cover",
+   "kb": [
+    {
+     "s": 1.3,
+     "cx": 600,
+     "cy": 900
+    },
+    {
+     "s": 1.6,
+     "cx": 620,
+     "cy": 880
+    }
+   ]
+  },
+  "lightpath": {
+   "diagram": "lightpath"
+  },
+  "cross": {
+   "diagram": "cross"
+  },
+  "art_huygens": {
+   "art": "huygens",
+   "y": 1040,
+   "h": 1150,
+   "rot": -1
+  },
+  "speed": {
+   "diagram": "speed"
+  },
+  "cross2": {
+   "diagram": "cross2"
+  },
+  "art_romer_work2": {
+   "art": "romer_work",
+   "mode": "cover",
+   "kb": [
+    {
+     "s": 1.2,
+     "cx": 540,
+     "cy": 900
+    },
+    {
+     "s": 1.4,
+     "cx": 520,
+     "cy": 820
+    }
+   ]
+  },
+  "lightbeam2": {
+   "diagram": "lightbeam"
+  },
+  "art_paris2": {
+   "art": "paris_obs",
+   "mode": "cover",
+   "kb": [
+    {
+     "s": 1.0,
+     "cx": 540,
+     "cy": 960
+    },
+    {
+     "s": 1.1,
+     "cx": 600,
+     "cy": 960
+    }
+   ]
+  },
+  "earth7": {
+   "diagram": "earth7"
+  },
+  "nightsky": {
+   "diagram": "nightsky"
+  },
+  "end_jup": {
+   "art": "jupiter",
+   "mode": "cover",
+   "kb": [
+    {
+     "s": 1.0,
+     "cx": 540,
+     "cy": 960
+    },
+    {
+     "s": 1.5,
+     "cx": 540,
+     "cy": 960
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "三百五十年前。",
+   "cap": "350年前。",
+   "style": "paper",
+   "shot": "hook_jup",
+   "q": "光の速さは？"
+  },
+  {
+   "say": "木星の月の、ちょっとした遅刻から、",
+   "cap": "木星の月の「遅刻」から、",
+   "style": "plain",
+   "shot": "io_photo",
+   "q": "光の速さは？"
+  },
+  {
+   "say": "光の速さに気づいた人がいます。",
+   "cap": "光の速さに|気づいた人がいる。",
+   "style": "plain",
+   "shot": "lightbeam",
+   "q": "光の速さは？"
+  },
+  {
+   "say": "昔は、",
+   "cap": "昔は、",
+   "style": "plain",
+   "shot": "art_tele",
+   "q": "光の速さは？",
+   "note": "ホイヘンスの空中望遠鏡の図 1684年（パブリックドメイン）"
+  },
+  {
+   "say": "光は一瞬で届く、と考える人が多くいました。",
+   "cap": "光は、一瞬で届く？",
+   "style": "paper",
+   "shot": "instant",
+   "q": "光の速さは？"
+  },
+  {
+   "say": "デンマークの天文学者、",
+   "cap": "デンマークの天文学者",
+   "style": "tag",
+   "shot": "art_romer",
+   "q": "光の速さは？",
+   "note": "ヤコブ・コニング画 1700年ごろ（パブリックドメイン）"
+  },
+  {
+   "say": "その名は、オーレ・レーマー。",
+   "cap": "天文学者|オーレ・レーマー",
+   "style": "name",
+   "shot": "art_romer",
+   "q": "光の速さは？",
+   "note": "ヤコブ・コニング画 1700年ごろ（パブリックドメイン）"
+  },
+  {
+   "say": "彼はパリの天文台で、",
+   "cap": "パリの天文台で、",
+   "style": "plain",
+   "shot": "art_paris",
+   "q": "光の速さは？",
+   "note": "パリ天文台（1902年の本の挿絵・パブリックドメイン）"
+  },
+  {
+   "say": "木星の月、イオを見ていました。",
+   "cap": "木星の月「イオ」",
+   "style": "tag",
+   "shot": "art_medicean",
+   "q": "光の速さは？",
+   "note": "ガリレオが1610年に記録した木星の4つの月（パブリックドメイン）"
+  },
+  {
+   "say": "イオは、約四十二時間半で、木星を一周します。",
+   "cap": "約42.5時間で 1周",
+   "style": "big",
+   "shot": "ioorbit",
+   "q": "光の速さは？"
+  },
+  {
+   "say": "木星の影に入るたびに、",
+   "cap": "木星の影に入ると、",
+   "style": "plain",
+   "shot": "eclipse",
+   "q": "光の速さは？"
+  },
+  {
+   "say": "見えなくなります。",
+   "cap": "見えなくなる。",
+   "style": "paper",
+   "shot": "eclipse",
+   "q": "光の速さは？"
+  },
+  {
+   "say": "その時刻は、計算で予想できるはずでした。",
+   "cap": "その時刻は、|計算で予想できるはず。",
+   "style": "paper",
+   "shot": "clock",
+   "q": "光の速さは？"
+  },
+  {
+   "say": "ところが、",
+   "cap": "ところが、",
+   "style": "plain",
+   "shot": "art_romer_work",
+   "q": "なぜ遅れる？",
+   "note": "仕事中のレーマー 1735年の版画（パブリックドメイン）"
+  },
+  {
+   "say": "地球が木星から遠い時期は、",
+   "cap": "木星から遠い時期は、",
+   "style": "paper",
+   "shot": "farnear",
+   "q": "なぜ遅れる？"
+  },
+  {
+   "say": "予想より遅れて、隠れたのです。",
+   "cap": "予想より、遅れた。",
+   "style": "big",
+   "shot": "farnear",
+   "q": "なぜ遅れる？"
+  },
+  {
+   "say": "近い時期は、早い。",
+   "cap": "近い時期は、早い。",
+   "style": "paper",
+   "shot": "farnear",
+   "q": "なぜ遅れる？"
+  },
+  {
+   "say": "レーマーは考えました。",
+   "cap": "レーマーは考えた。",
+   "style": "plain",
+   "shot": "romer_cut",
+   "q": "なぜ遅れる？"
+  },
+  {
+   "say": "イオが遅れているのではない。",
+   "cap": "イオが遅れているのではない。",
+   "style": "plain",
+   "shot": "io_zoom",
+   "q": "なぜ遅れる？",
+   "note": "イオ（NASA探査機ガリレオの撮影・パブリックドメイン）"
+  },
+  {
+   "say": "光が、遠い分だけ、時間をかけて届いている。",
+   "cap": "光が、遠い分だけ|時間をかけて届いている。",
+   "style": "plain",
+   "shot": "lightpath",
+   "q": "なぜ遅れる？"
+  },
+  {
+   "say": "地球の通り道の、端から端まで、",
+   "cap": "地球の通り道の|端から端まで、",
+   "style": "paper",
+   "shot": "cross",
+   "q": "どうやって計算する？"
+  },
+  {
+   "say": "光が進むのに、約二十二分。",
+   "cap": "約22分",
+   "style": "big",
+   "shot": "cross",
+   "q": "どうやって計算する？",
+   "note": "レーマーの見積もり"
+  },
+  {
+   "say": "学者のホイヘンスは、この数字から、",
+   "cap": "ホイヘンス",
+   "style": "tag",
+   "shot": "art_huygens",
+   "q": "どうやって計算する？",
+   "note": "カスパル・ネッチェル画 1671年（パブリックドメイン）"
+  },
+  {
+   "say": "光の速さを見積もりました。",
+   "cap": "光の速さを見積もった。",
+   "style": "paper",
+   "shot": "art_huygens",
+   "q": "どうやって計算する？",
+   "note": "『光についての論考』1690年"
+  },
+  {
+   "say": "二十二分を、今の数字で計算すると、秒速およそ二十三万キロ。",
+   "cap": "秒速 約23万キロ",
+   "style": "big",
+   "shot": "speed",
+   "q": "どうやって計算する？",
+   "note": "22分と、今わかっている地球の通り道の大きさで計算"
+  },
+  {
+   "say": "今わかっている光の速さは、秒速約三十万キロ。",
+   "cap": "いまの値|秒速 約30万キロ",
+   "style": "big",
+   "shot": "speed",
+   "q": "どうやって計算する？"
+  },
+  {
+   "say": "本当は、端から端まで、約十七分でした。",
+   "cap": "本当は 約17分",
+   "style": "paper",
+   "shot": "cross2",
+   "q": "どうやって計算する？"
+  },
+  {
+   "say": "ずれはあっても、",
+   "cap": "ずれはあっても、",
+   "style": "plain",
+   "shot": "art_romer_work2",
+   "q": "どうやって計算する？"
+  },
+  {
+   "say": "光にも速さがあることを、数字で示したのです。",
+   "cap": "光にも、速さがある。",
+   "style": "big",
+   "shot": "lightbeam2",
+   "q": "どうやって計算する？"
+  },
+  {
+   "say": "当時は、反対する人もいました。",
+   "cap": "当時は、反対する人もいた。",
+   "style": "paper",
+   "shot": "art_paris2",
+   "note": "天文台長のカッシーニは、最後まで認めなかったとされる"
+  },
+  {
+   "say": "光は、一秒で、地球を七周半。",
+   "cap": "1秒で 地球7周半",
+   "style": "big",
+   "shot": "earth7"
+  },
+  {
+   "say": "今夜、木星が見えたら、",
+   "cap": "今夜、木星が見えたら、",
+   "style": "plain",
+   "shot": "nightsky"
+  },
+  {
+   "say": "その光は、三十分以上前に、木星を出た光です。",
+   "cap": "その光は|30分以上前の光。",
+   "style": "plain",
+   "shot": "end_jup",
+   "note": "地球と木星の距離によって、約33分〜54分"
+  }
+ ]
+}
