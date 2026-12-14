@@ -3,3 +3,4 @@ ai-shain/daily/*/build/prev/
 ai-shain/daily/*/build/*.wav
 ai-shain/daily/*/build/render.log
 ai-shain/daily/*/build/contact*.jpg
+__pycache__/
