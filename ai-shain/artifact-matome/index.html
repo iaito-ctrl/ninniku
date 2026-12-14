@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>解説動画づくりのまとめ</title>
-<meta name="claude:search" content="TikTok向けの「Q.〇〇？」形式の縦長解説動画づくりの経過報告。できた動画をページ内で再生でき、AI音声の聞きくらべ、作り方の流れ、見た目の課題と、決めてほしいことをまとめている。濃い青緑の地に白い文字の報告ページ。">
+<meta name="claude:search" content="TikTok向けの「Q.〇〇？」形式の縦長解説動画づくりの経過報告。参考にした動画と並べて見られる。できた動画をページ内で再生でき、AI音声の聞きくらべ、作り方の流れ、見た目の課題と、決めてほしいことをまとめている。濃い青緑の地に白い文字の報告ページ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -71,7 +71,7 @@ th{font-weight:700}
 <a href="#videos">動画</a><a href="#voice">声</a><a href="#how">作り方</a><a href="#issues">問題</a><a href="#decide">決めてほしいこと</a>
 </nav>
 <div class="vids" id="videos" aria-label="できた動画"></div>
-<p class="note" style="color:#a9c8cc">横にスクロールできます。ページ用に画質を落としています。</p>
+<p class="note" style="color:#a9c8cc">横にスクロールできます。ページ用に画質を落としています。いちばん左は他の人の作品なので、このページは外に共有しないでください。</p>
 </div>
 </header>
 
@@ -167,12 +167,13 @@ th{font-weight:700}
 <script>
 {
 const V=[
+ {f:'v0-ref',t:'元にした動画（参考）',s:'他の人の作品（TikTok @unchikutaizen0）。約2分26秒。比べるために入れています',ref:true},
  {f:'v1-chikyu',t:'地球の大きさ',s:'1本目・VOICEVOXの声・カラーのAIの絵',ok:true},
  {f:'v1b-chikyu-v3',t:'地球の大きさ（作り直し）',s:'Kokoroの声・昔の絵も追加',ok:true},
  {f:'v2-hikari',t:'光の速さ',s:'2本目・昔の絵とNASAの写真と図',ok:false},
  {f:'v3-foucault',t:'フーコーの振り子',s:'3本目・昔の絵と博物館の写真と図',ok:false}
 ];
-document.getElementById('videos').innerHTML=V.map(v=>`<div class="vid"><video controls preload="none" playsinline poster="${v.f}.jpg" src="${v.f}.mp4"></video><h3>${v.t}</h3><span class="tag ${v.ok?'':'ng'}">${v.ok?'見やすい':'地味'}</span><small>${v.s}</small></div>`).join('');
+document.getElementById('videos').innerHTML=V.map(v=>`<div class="vid"><video controls preload="none" playsinline poster="${v.f}.jpg" src="${v.f}.mp4"></video><h3>${v.t}</h3><span class="tag ${v.ref?'':(v.ok?'':'ng')}">${v.ref?'お手本':(v.ok?'見やすい':'地味')}</span><small>${v.s}</small></div>`).join('');
 const T=[
  ['地球の大きさ（エラトステネス）','約67〜75秒','カラーのAIの絵、昔の絵','完成（何度か作り直し）'],
  ['光の速さ（レーマー）','約86秒','白黒の昔の絵、NASAの写真、図','完成'],
