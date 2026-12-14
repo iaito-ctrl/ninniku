@@ -74,6 +74,17 @@ def split_ph(ph):
 
 def mix(a, b, k): return tuple(x + (y - x) * k for x, y in zip(a, b))
 
+import json as _json, os as _os
+_PJ = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'prosody.json')
+PRO = _json.load(open(_PJ)) if _os.path.exists(_PJ) else None
+P.setdefault('learn', 1.0)   # 1: お手本から学んだ長さ・高さを使う / 0: 手で決めたルール
+P.setdefault('pscale', 1.0)  # 学んだ高さの動きの大きさ
+
+def mora_class(ph):
+    if ph in ('pau', 'sil', 'cl', 'N'): return ph
+    if ph.lower() in V: return 'V' if ph.islower() else 'Vdev'
+    b, pal = split_ph(ph); return C.get(b, ('glide',))[0] + ('_y' if pal else '')
+
 def plan(phs, speed=1.0):
     """拍ごとに区間を作る。区間 = dict(d, av, ah, af, F, BW, nc, nb, st(半音), nz, vm)"""
     M = P['mora'] / speed
@@ -86,27 +97,39 @@ def plan(phs, speed=1.0):
     group_len.append(gi)
     gidx, gpos = 0, 0
     i = 0
-    def st_of(x, gp, gl):
+    tagged, cur = 0, None
+    learned = PRO is not None and P['learn'] > 0
+    def mlen(ph, last):  # 学んだ拍の長さ
+        d = PRO['dur']; k = mora_class(ph)
+        r = d.get(k + ('|fin' if last else ''), d.get(k, 1.0))
+        return M * r
+    def st_of(x, gp, gl, last=False):
+        if learned:
+            w = PRO['f0']
+            return P['pscale'] * (w['high'] * x['high'] + w['pos'] * gp / max(gl - 1, 1) + w['phrase_head'] * (x['apos'] == 1)
+                                  + w['last'] * last + w['rise2'] * (x['high'] and x['apos'] == 2))
         s = (P['accent'] if x['high'] else 0.0) - P['decl'] * (gp / max(gl, 1))
         if x['apos'] == 1 and not x['high']: s -= 0.8   # 句の頭は低めから
         return s
     while i < len(phs):
+        for s_ in segs[tagged:]: s_['m'] = cur
+        tagged = len(segs); cur = i
         x = phs[i]; ph = x['ph']
         if ph in ('sil', 'pau'):
-            segs.append(dict(d=0.16 if ph == 'sil' else 0.2, av=0, ah=0, af=0, F=None, BW=None, nc=0, nb=0, st=None, nz=None, vm=0))
+            segs.append(dict(d=0.16 if ph == 'sil' else (PRO['dur']['pau'] / speed if learned else 0.2), av=0, ah=0, af=0, F=None, BW=None, nc=0, nb=0, st=None, nz=None, vm=0))
             gidx += 1; gpos = 0; i += 1; continue
-        gl = group_len[min(gidx + 1, len(group_len) - 1)] if gidx + 1 < len(group_len) else gi
+        gl = group_len[min(gidx, len(group_len) - 1)]
         nxt = phs[i + 1]['ph'] if i + 1 < len(phs) else 'sil'
         before_pause = (nxt in ('pau', 'sil')) or (i + 2 < len(phs) and phs[i + 2]['ph'] in ('pau', 'sil') and phs[i + 1]['ph'].lower() in V)
-        st = st_of(x, gpos, gl)
+        st = st_of(x, gpos, gl, before_pause)
         if ph == 'cl':
-            segs.append(dict(d=M * 0.9, av=0, ah=0, af=0, F=None, BW=None, nc=0, nb=0, st=st, nz=None, vm=0)); gpos += 1; i += 1; continue
+            segs.append(dict(d=mlen('cl', False) if learned else M * 0.9, av=0, ah=0, af=0, F=None, BW=None, nc=0, nb=0, st=st, nz=None, vm=0)); gpos += 1; i += 1; continue
         if ph == 'N':
-            segs.append(dict(d=M * (P['final'] if before_pause else 1), av=.5, ah=0, af=0, F=(260, 1300, 2400, 3400), BW=(80, 250, 300, 350), nc=0, nb=0, st=st, nz=1200, vm=0)); gpos += 1; i += 1; continue
+            segs.append(dict(d=mlen('N', before_pause) if learned else M * (P['final'] if before_pause else 1), av=.5, ah=0, af=0, F=(260, 1300, 2400, 3400), BW=(80, 250, 300, 350), nc=0, nb=0, st=st, nz=1200, vm=0)); gpos += 1; i += 1; continue
         if ph.lower() in V:   # 子音なしの拍
             v = ph.lower(); fin = P['final'] if before_pause else 1
-            if ph.isupper(): segs.append(dict(d=M * .7, av=0, ah=.25, af=0, F=V[v], BW=VBW[v], nc=0, nb=0, st=st, nz=None, vm=0))
-            else: segs.append(dict(d=M * fin, av=1, ah=0, af=0, F=V[v], BW=VBW[v], nc=0, nb=0, st=st, nz=None, vm=0))
+            if ph.isupper(): segs.append(dict(d=mlen(ph, before_pause) if learned else M * .7, av=0, ah=.25, af=0, F=V[v], BW=VBW[v], nc=0, nb=0, st=st, nz=None, vm=0))
+            else: segs.append(dict(d=mlen(ph, before_pause) if learned else M * fin, av=1, ah=0, af=0, F=V[v], BW=VBW[v], nc=0, nb=0, st=st, nz=None, vm=0))
             gpos += 1; i += 1; continue
         # 子音＋母音の拍
         base, pal = split_ph(ph)
@@ -123,8 +146,9 @@ def plan(phs, speed=1.0):
             loc = (250, f2, f2 + 350 if v in 'ie' else 2200, 3400)
         cF = mix(loc, V[v], 1 - P['locus']) if place else V[v]
         if pal: cF = mix(cF, V['i'], .5)
-        c = min(ms / 1000 / speed, M * .62)
-        vd = max(M * fin - c, 0.045)
+        tot = mlen(ph, after in ('pau', 'sil')) if learned else M * fin
+        c = min(ms / 1000 / speed, tot * .62)
+        vd = max(tot - c, 0.045)
         cs = []  # 子音の区間
         if kind in ('stop', 'vstop'):
             if base in 'kg': nc, nb = {'i': 3000, 'e': 2600, 'a': 1800, 'o': 1300, 'u': 1500}[v], P['velbw']
@@ -153,10 +177,11 @@ def plan(phs, speed=1.0):
             gF = V['i'] if base == 'y' else (320, 750, 2400, 3400)
             cs.append(dict(d=c, av=.75, ah=0, af=0, F=gF, BW=VBW[v], nc=0, nb=0, st=st, nz=None, vm=0))
         segs += cs
-        vst = st_of(vx, gpos, gl) if 'apos' in vx else st
+        vst = st_of(vx, gpos, gl, after in ('pau', 'sil')) if 'apos' in vx else st
         if devoiced: segs.append(dict(d=max(vd * .7, .035), av=0, ah=.25, af=0, F=V[v], BW=VBW[v], nc=0, nb=0, st=vst, nz=None, vm=0))
         else: segs.append(dict(d=vd, av=1, ah=0, af=0, F=V[v], BW=VBW[v], nc=0, nb=0, st=vst, nz=None, vm=0))
         gpos += 1; i += 2
+    for s_ in segs[tagged:]: s_['m'] = cur
     return segs
 
 # ---------- 合成 ----------
