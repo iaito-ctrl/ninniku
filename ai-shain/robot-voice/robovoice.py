@@ -7,6 +7,7 @@ import numpy as np
 from scipy.signal import lfilter
 
 SR = 22050
+K = dict(fric=0.16, burst=1.4, cdur=1.0, vdur=1.0, asp=0.4, vbar=0.18)  # 調整つまみ
 DIC = '/var/lib/mecab/dic/open-jtalk/naist-jdic'
 HTS = '/usr/share/hts-voice/nitech-jp-atr503-m001/nitech_jp_atr503_m001.htsvoice'  # 解析を動かすためだけに指定（音は使わない）
 
@@ -70,25 +71,31 @@ def plan(phs, speed):
             if ph.isupper():   # 無声化した母音（ささやき）
                 segs.append([0.06, 0, .22, 0, fm, 0, 0, high])
             else:
-                segs.append([0.085, 1, 0, 0, fm, 0, 0, high])
+                segs.append([0.085 * K['vdur'], 1, 0, 0, fm, 0, 0, high])
             continue
         b, pal = base(ph)
         kind, ms, fm, nc, nb = C.get(b, ('glide', 40, (300, 1500, 2500, 3500), 0, 0))
-        if pal and fm: fm = (fm[0], max(fm[1], 2100), fm[2], fm[3])
-        if fm is None: fm = nv
-        d = ms / 1000
-        if kind == 'stop':
-            segs.append([d * .6, 0, 0, 0, fm, 0, 0, high]); segs.append([d * .4, 0, .15, .9, fm, nc, nb, high])
-        elif kind == 'vstop':
-            segs.append([d * .6, .18, 0, 0, fm, 0, 0, high]); segs.append([d * .4, .5, 0, .5, fm, nc, nb, high])
+        if fm is None: fm = V['i'] if pal else nv
+        elif pal: fm = (fm[0], max(fm[1], 2100), fm[2], fm[3])
+        d = ms / 1000 * K['cdur']
+        if kind in ('stop', 'vstop'):
+            v0 = nxt.lower()[:1]
+            if b in 'kg':   # か行・が行：後ろの母音で破裂の高さが変わる
+                nc = {'i': 3000, 'e': 2600, 'a': 1800, 'o': 1300, 'u': 1500}.get(v0, 1800); nb = 700
+            voiced = kind == 'vstop'
+            # 1) 止める  2) 一瞬の破裂  3) 息が抜ける（無声だけ）
+            segs.append([d * .75 + 0.012, K['vbar'] if voiced else 0, 0, 0, (200, fm[1], fm[2], fm[3]) if voiced else fm, 0, 0, high])
+            segs.append([0.009, .3 if voiced else 0, 0, 2.2 * K['burst'], fm, nc, nb, high])
+            if not voiced:
+                segs.append([0.022, 0, K['asp'] + .2, .3 * K['burst'], nv, nc, nb, high])
         elif kind == 'fric':
-            segs.append([d, 0, 0, .8, fm, nc, nb, high])
+            segs.append([d, 0, 0, .8 * (1.6 if b == 'sh' else 1), fm, nc, nb, high])
         elif kind == 'vfric':
-            segs.append([d, .35, 0, .45, fm, nc, nb, high])
+            segs.append([d, .35, 0, .9, fm, nc, nb, high])
         elif kind == 'affr':
             segs.append([d * .35, 0, 0, 0, fm, 0, 0, high]); segs.append([d * .65, 0, 0, .8, fm, nc, nb, high])
         elif kind == 'asp':
-            segs.append([d, 0, .3, 0, nv, 0, 0, high])
+            segs.append([d, 0, K['asp'], 0, fm, 0, 0, high])
         elif kind == 'nasal':
             segs.append([d, .4, 0, 0, fm, 0, 0, high])
         elif kind == 'tap':
@@ -147,7 +154,7 @@ def synth(segs, pitch=1.0, robot=True, metal=0.45):
     y = src
     for k, bw in enumerate((80, 100, 150, 220)):
         y = resonate(y, F[k], bw)
-    fr = resonate(noise * AF, NC, NB, peak=True) * 0.16
+    fr = resonate(noise * AF, NC, NB, peak=True) * K['fric']
     out = y + fr
     if robot:  # 金属っぽい響き：短いくし形の反射
         dly = int(SR * 0.0045)
