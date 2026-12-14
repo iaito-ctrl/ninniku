@@ -1,3 +1,4 @@
+import sys
 import json,subprocess
 sc=json.load(open('scenes.json'));total=sc[-1]['start']+sc[-1]['dur']
 nv=len(sc)-1
@@ -21,5 +22,5 @@ flt.append(f'[{k+1}:a]afade=t=in:d=2.5,adelay={sd-500}|{sd-500},afade=t=out:st={
 labels+=['[pa]','[pb]']
 flt.append(''.join(labels)+f'amix=inputs={len(labels)}:normalize=0:duration=longest,atrim=0:{total},loudnorm=I=-15:TP=-1.5:LRA=11[out]')
 subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate','24','-i','frames/%05d.jpg']+inp+['-filter_complex',';'.join(flt),
-  '-map','0:v','-map','[out]','-c:v','libx264','-pix_fmt','yuv420p','-crf','20','-preset','medium','-c:a','aac','-b:a','160k','-movflags','+faststart','../chikyu-ookisa.mp4'],check=True)
+  '-map','0:v','-map','[out]','-c:v','libx264','-pix_fmt','yuv420p','-crf','20','-preset','medium','-c:a','aac','-b:a','160k','-movflags','+faststart',sys.argv[1] if len(sys.argv)>1 else '../chikyu-ookisa.mp4'],check=True)
 print('ok',total)
