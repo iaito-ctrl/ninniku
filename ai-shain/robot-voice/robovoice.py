@@ -68,7 +68,7 @@ def plan(phs, speed):
         if ph.lower() in V:
             fm = V[ph.lower()]
             if ph.isupper():   # 無声化した母音（ささやき）
-                segs.append([0.06, 0, .5, 0, fm, 0, 0, high])
+                segs.append([0.06, 0, .22, 0, fm, 0, 0, high])
             else:
                 segs.append([0.085, 1, 0, 0, fm, 0, 0, high])
             continue
@@ -88,7 +88,7 @@ def plan(phs, speed):
         elif kind == 'affr':
             segs.append([d * .35, 0, 0, 0, fm, 0, 0, high]); segs.append([d * .65, 0, 0, .8, fm, nc, nb, high])
         elif kind == 'asp':
-            segs.append([d, 0, .55, 0, nv, 0, 0, high])
+            segs.append([d, 0, .3, 0, nv, 0, 0, high])
         elif kind == 'nasal':
             segs.append([d, .4, 0, 0, fm, 0, 0, high])
         elif kind == 'tap':
@@ -113,7 +113,7 @@ def resonate(x, f, bw, peak=False):
         y[n] = v; y2 = y1; y1 = v
     return y
 
-def synth(segs, pitch=1.0, robot=True):
+def synth(segs, pitch=1.0, robot=True, metal=0.45):
     N = int(sum(s[0] for s in segs) * SR) + 1
     AV, AH, AF = np.zeros(N), np.zeros(N), np.zeros(N)
     F = np.zeros((4, N)); NC, NB = np.full(N, 4000.0), np.full(N, 2000.0); F0 = np.zeros(N)
@@ -128,26 +128,33 @@ def synth(segs, pitch=1.0, robot=True):
         decl = 1 - 0.18 * pos / total
         F0[sl] = (150 if high else 112) * decl * pitch
         pos += n
-    AV, AH, AF = smooth(AV, 12), smooth(AH, 10), smooth(AF, 8)
+    AV, AH, AF = smooth(AV, 12), smooth(AH, 6), smooth(AF, 5)
     F = np.vstack([smooth(F[k], 35) for k in range(4)]); F0 = smooth(F0, 60)
     # 声帯の音：のこぎり波に近いパルス（ロボットらしく揺れなし）
-    phase = np.cumsum(F0 / SR) % 1.0
+    # かすれ対策：声のもとの音は4倍細かく作ってから戻す（エイリアシング雑音を出さない）
+    from scipy.signal import resample_poly
+    OS = 4
+    F0hi = np.repeat(F0, OS)
+    phase = np.cumsum(F0hi / (SR * OS)) % 1.0
     Tp, Tn = .42, .14   # 開く時間・閉じる時間（ローゼンバーグ波形：閉じる瞬間が急なので高い音まで出る）
     glott = np.where(phase < Tp, .5 * (1 - np.cos(np.pi * phase / Tp)),
              np.where(phase < Tp + Tn, np.cos(np.pi * (phase - Tp) / (2 * Tn)), 0.0))
-    glott = np.diff(glott, prepend=0) * 6
+    glott = np.diff(glott, prepend=0) * 6 * OS
+    glott = resample_poly(glott, 1, OS)[:N]
     rng = np.random.default_rng(7)
     noise = rng.standard_normal(N) * .5
     src = glott * AV + noise * AH
     y = src
     for k, bw in enumerate((80, 100, 150, 220)):
         y = resonate(y, F[k], bw)
-    fr = resonate(noise * AF, NC, NB, peak=True) * 0.35
+    fr = resonate(noise * AF, NC, NB, peak=True) * 0.16
     out = y + fr
     if robot:  # 金属っぽい響き：短いくし形の反射
         dly = int(SR * 0.0045)
-        out = lfilter([1] + [0] * (dly - 1) + [0.45], [1], out)
-    out = lfilter([1, -0.85], [1], out)  # 高音を少し持ち上げてはっきりさせる
+        out = lfilter([1] + [0] * (dly - 1) + [metal], [1], out)
+    out = lfilter([1, -0.7], [1], out)  # 高音を少し持ち上げてはっきりさせる
+    from scipy.signal import butter
+    b, a = butter(4, 7000 / (SR / 2)); out = lfilter(b, a, out)   # シャーという高すぎる音を切る
     out /= (np.max(np.abs(out)) + 1e-9) / 0.89
     return out
 
@@ -158,7 +165,7 @@ def write_wav(path, x):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('text'); ap.add_argument('out')
     ap.add_argument('--speed', type=float, default=1.0); ap.add_argument('--pitch', type=float, default=1.0)
-    ap.add_argument('--no-robot', action='store_true')
+    ap.add_argument('--no-robot', action='store_true'); ap.add_argument('--metal', type=float, default=0.45)
     a = ap.parse_args()
-    write_wav(a.out, synth(plan(analyze(a.text), a.speed), a.pitch, not a.no_robot))
+    write_wav(a.out, synth(plan(analyze(a.text), a.speed), a.pitch, not a.no_robot, a.metal))
     print('ok', a.out)
