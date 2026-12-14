@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const fs=require('fs');const path=require('path');
 const dir=__dirname;const mode=process.argv[2]||'preview';
 const durs=fs.readFileSync(path.join(dir,'durs.txt'),'utf8').trim().split('\n').map(Number);
-const PAD=0.9, LEAD=0.5, TITLE=4.2;let t=0;
+const PAD=0.45, LEAD=0.3, TITLE=3.5;let t=0;
 const sc=durs.map((d,i)=>{const s={start:t,dur:d+PAD+(i==0?LEAD:0)};t+=s.dur;return s;});
 sc.push({start:t,dur:TITLE});t+=TITLE;
 fs.writeFileSync(path.join(dir,'scenes.json'),JSON.stringify(sc));

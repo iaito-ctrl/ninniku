@@ -11,7 +11,7 @@ pad([(110,.05),(164.81,.04),(220,.035),(261.63,.025),(493.88,.012)],split+2,'pad
 pad([(87.31,.05),(130.81,.04),(174.61,.035),(220,.03),(392,.012)],total-split+2,'padB.wav')
 inp=[];flt=[];labels=[]
 for i in range(nv):
-    d=int((sc[i]['start']+(0.85 if i==0 else 0.35))*1000)
+    d=int((sc[i]['start']+(0.5 if i==0 else 0.2))*1000)
     inp+=['-i',f'voice/{i+1}.wav'];flt.append(f'[{i+1}:a]aresample=44100,highpass=f=80,volume=1.5,adelay={d}|{d}[v{i}]');labels.append(f'[v{i}]')
 k=nv+1
 inp+=['-i','padA.wav','-i','padB.wav']
