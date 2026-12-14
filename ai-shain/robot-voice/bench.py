@@ -3,7 +3,8 @@ import sys, numpy as np, difflib
 import importlib, os, kiku
 rv = importlib.import_module(os.environ.get('RV','robovoice'))
 from scipy.signal import resample_poly
-REFS = [l.strip() for l in open('/home/user/ninniku/ai-shain/daily/2026-12-14-chikyu/build/lines.txt') if l.strip()]
+SET = os.environ.get('SET', 'train')
+REFS = [l.strip() for l in open('/home/user/ninniku/ai-shain/daily/2026-12-14-chikyu/build/lines.txt' if SET == 'train' else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test-lines.txt')) if l.strip()]
 PH = [rv.analyze(t) for t in REFS]
 def run(verbose=False, **kw):
     m, o = [], []
