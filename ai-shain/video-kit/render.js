@@ -7,6 +7,7 @@ const story=JSON.parse(fs.readFileSync(path.join(dir,'story.json'),'utf8')),timi
  const nsh=await p.evaluate(([s,t])=>window.setup(s,t),[story,timing]);console.log('shots',nsh,'total',timing.total);
  if(mode==='preview'){fs.mkdirSync(path.join(dir,'prev'),{recursive:true});
    for(let i=0;i<timing.beats.length;i++){const bt=timing.beats[i];await p.evaluate(T=>window.render(T),bt.start+bt.dur*.7);
+     await p.evaluate(()=>{const c=document.querySelector('canvas'),g=c.getContext('2d');g.save();g.fillStyle='rgba(255,0,0,.28)';g.fillRect(0,0,1080,150);g.fillRect(0,1540,1080,380);g.fillRect(940,700,140,840);g.restore();});
      await p.screenshot({path:path.join(dir,'prev',`b${String(i).padStart(2,'0')}.jpg`),type:'jpeg',quality:70});}
    await p.evaluate(T=>window.render(T),timing.total-1.2);await p.screenshot({path:path.join(dir,'prev','zz.jpg'),type:'jpeg',quality:70});}
  else{const fps=24;fs.rmSync(path.join(dir,'frames'),{recursive:true,force:true});fs.mkdirSync(path.join(dir,'frames'));const n=Math.ceil(timing.total*fps);
