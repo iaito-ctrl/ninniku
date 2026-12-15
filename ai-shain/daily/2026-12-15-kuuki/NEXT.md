@@ -44,3 +44,14 @@ palm（手のひらを押す空気）、tube（水銀の管・空っぽの空間
 ## まだ残っていること
 - 昔の絵の取得（API は 429 のことが多い。ページ本文の REST は通る）
 - 見た目の直し方と声が決まってから作る
+
+## 絵の候補（Wikipedia "Barometer" の画像一覧、2026-12-15 取得。権利はまだ確認していない）
+- File:Evangelista_Torricelli_by_Lorenzo_Lippi_(circa_1647,_Galleria_Silvano_Lodi_&_Due).jpg（トリチェリの肖像・カラーの油絵 1647年ごろ）
+- File:Torricelli.jpg（トリチェリ）
+- File:Portrait_de_Blaise_Pascal_(MARQ_999.3.1).jpg（パスカルの肖像）
+- File:Gasparo_Berti_Experiment.jpg（ベルティの水の管の実験）
+- File:Florin_Périer_measuring_the_mercury_level_in_a_Torricelli_barometer_near_the_top_of_the_Puy_de_Dôme.jpg（山頂で測るペリエ）
+- File:Table_of_Pneumaticks,_Cyclopaedia,_Volume_2.jpg（1728年の空気の実験の図）
+- File:NSRW_Siphon_diagram.jpg（サイフォンの図）
+- File:Puy_de_dome,_May_2012.jpg（山の写真・2012年。ライセンス要確認）
+次は `pd_info.py "File名"` で権利を確かめてから取る。
